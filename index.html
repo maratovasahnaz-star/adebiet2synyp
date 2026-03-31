@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-сынып: Көктем келді</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #e0f7fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            text-align: center;
+        }
+
+        #page1 { background: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=1000') no-repeat center/cover; }
+        #page2, #page3, #page4, #page5, #page6 { background: var(--bg-color); }
+
+        .content-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 850px;
+            width: 100%;
+            border: 5px solid white;
+        }
+
+        h1 { font-size: 3.5rem; color: var(--primary); margin-bottom: 10px; }
+        h2 { font-size: 2.5rem; color: #333; }
+        p { font-size: 1.5rem; line-height: 1.6; color: #444; }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .nav-btn:hover { transform: scale(1.1); background: #ff4757; }
+
+        /* DRAG AND DROP СТИЛЬДЕРІ */
+        .drag-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .drop-zones, .drag-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .drop-box {
+            width: 300px;
+            height: 60px;
+            border: 3px dashed var(--secondary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .drag-item {
+            width: 200px;
+            padding: 15px;
+            background: var(--accent);
+            border-radius: 15px;
+            cursor: grab;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            font-size: 1.5rem;
+            padding: 10px;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+            width: 80%;
+            text-align: center;
+        }
+
+        .date-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="slide" id="page1">
+        <div class="date-badge">📅 2026 жыл, 1 сәуір</div>
+        <div class="content-box">
+            <p>Әдебиеттік оқу. 2-сынып</p>
+            <h1>Көктем келді</h1>
+            <p>Абай Құнанбайұлының "Жазғытұры" өлеңімен саяхат</p>
+            <a href="#page2" class="nav-btn">Сабақты бастау 🚀</a>
+        </div>
+    </section>
+
+    <section class="slide" id="page2">
+        <div class="content-box">
+            <h2>📖 Өлеңді тыңда</h2>
+            <p style="font-style: italic; background: #fffbe6; padding: 20px; border-radius: 15px;">
+                "Жазғытұры қалмайды қыстың сызы,<br>
+                Масатыдай құлпырар жердің жүзі.<br>
+                Жан-жануар, адамзат анталаса,<br>
+                Ата-анадай елжірер Күннің көзі."
+            </p>
+            <p>Балалар, көктемде Күн бізге өз мейірімін қалай төгеді екен?</p>
+            <a href="#page3" class="nav-btn">1-тапсырмаға өту ➡️</a>
+        </div>
+    </section>
+
+    <section class="slide" id="page3">
+        <div class="content-box">
+            <h2>❓ 1-тапсырма</h2>
+            <p>Ақын Күннің жылуын кімге теңеген? (Өлеңнен тауып жаз)</p>
+            <input type="text" id="ans1" placeholder="Жауабыңды жаз...">
+            <button class="nav-btn" onclick="check1()">Тексеру</button>
+            <p id="res1"></p>
+            <br>
+            <a href="#page4" class="nav-btn" style="background:gray">Келесі бет ➡️</a>
+        </div>
+    </section>
+
+    <section class="slide" id="page4">
+        <div class="content-box">
+            <h2>🎮 2-тапсырма: Сөздерді орнына қой</h2>
+            <p>Кім не істейді? Сүйреп апарып сәйкестендір:</p>
+            
+            <div class="drag-container">
+                <div class="drop-zones">
+                    <div class="drop-box" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="bozdap">🐄 Түйе ...</div>
+                    <div class="drop-box" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="kozdap">🐑 Қой ...</div>
+                    <div class="drop-box" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="sybdyr">💧 Су ...</div>
+                </div>
+                
+                <div class="drag-items">
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sybdyr">сыбдыр қағады</div>
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="bozdap">боздайды</div>
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="kozdap">қоздайды</div>
+                </div>
+            </div>
+            
+            <a href="#page5" class="nav-btn" style="margin-top:40px;">3-тапсырмаға өту ➡️</a>
+        </div>
+    </section>
+
+    <section class="slide" id="page5">
+        <div class="content-box">
+            <h2>🧩 3-тапсырма: Артық сөзді тап</h2>
+            <p>Көктемге тән емес сөзді таңда:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+                <button class="nav-btn" style="background:#eee; color:#333;" onclick="check3(false)">Бәйшешек</button>
+                <button class="nav-btn" style="background:#eee; color:#333;" onclick="check3(false)">Жылы жақтан құстар</button>
+                <button class="nav-btn" style="background:#eee; color:#333;" onclick="check3(true)">Аққала соғу</button>
+                <button class="nav-btn" style="background:#eee; color:#333;" onclick="check3(false)">Мұздың еруі</button>
+            </div>
+            <p id="res3" style="font-weight:bold; margin-top:20px;"></p>
+            <a href="#page6" class="nav-btn">Қорытынды бет ➡️</a>
+        </div>
+    </section>
+
+    <section class="slide" id="page6">
+        <div class="content-box">
+            <h2>🎨 4 және 5-тапсырмалар</h2>
+            <p><b>4. Жыл мезгілдері:</b> Дәптеріңе 4 шеңбер сызып, Көктемді - жасыл, Жазды - сары, Күзді - қызғылт сары, Қысты - көк түске боя.</p>
+            <hr>
+            <p><b>5. Шығармашылық:</b> Абай атамыздың өлеңіндегі "Көбелек пен құстар да сайда ду-ду" деген жолдарға сурет сал.</p>
+            <button class="nav-btn" onclick="location.href='#page1'">Басына қайту 🏠</button>
+        </div>
+    </section>
+
+    <script>
+        // 1-тапсырма тексеру
+        function check1() {
+            let val = document.getElementById('ans1').value.toLowerCase();
+            let res = document.getElementById('res1');
+            if(val.includes('ата') || val.includes('ана')) {
+                res.innerHTML = "✅ Жарайсың! Өте дұрыс.";
+                res.style.color = "green";
+            } else {
+                res.innerHTML = "❌ Қайта оқып көрші...";
+                res.style.color = "red";
+            }
+        }
+
+        // Drag and Drop функциялары
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var targetMatch = ev.target.getAttribute("data-match");
+            
+            if (data === targetMatch) {
+                ev.target.appendChild(document.getElementById(data));
+                ev.target.style.background = "#d4edda";
+                ev.target.style.borderStyle = "solid";
+            } else {
+                alert("Дұрыс емес, тағы байқап көр!");
+            }
+        }
+
+        // 3-тапсырма тексеру
+        function check3(isCorrect) {
+            let res = document.getElementById('res3');
+            if(isCorrect) {
+                res.innerHTML = "🎉 Керемет! Аққала қыста болады.";
+                res.style.color = "green";
+            } else {
+                res.innerHTML = "❌ Бұл көктемде болады. Басқасын таңда!";
+                res.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
